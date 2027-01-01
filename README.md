@@ -39,3 +39,4 @@ Buka http://localhost:5173
 
 ## Memperbarui konten
 Edit `src/data/profile.js`, push ke GitHub → Vercel auto-deploy.
+# personality_react
