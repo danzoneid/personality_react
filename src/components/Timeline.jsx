@@ -31,7 +31,7 @@ function TimelineList({ items }) {
       {items.map((item, i) => (
         <li key={i} className="relative">
           <span
-            className="absolute -left-[5px] top-[5px] w-2.5 h-2.5 rounded-full bg-cobalt-500 ring-4 ring-ink-50 dark:ring-ink-950"
+            className="absolute -left-[7px] top-[5px] w-2 h-2 rounded-full bg-cobalt-500 ring-2 ring-ink-50 dark:ring-ink-950"
             aria-hidden="true"
           />
           <p className="meta mb-1">{item.period}</p>
