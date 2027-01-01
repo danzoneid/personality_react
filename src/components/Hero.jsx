@@ -4,36 +4,37 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center section-padding pt-24 bg-gradient-to-br from-slate-50 via-white to-blue-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800"
+      className="min-h-screen flex items-center section-padding pt-24 bg-ink-50 dark:bg-ink-950"
     >
       <div className="container-max w-full">
         <div className="flex flex-col-reverse md:flex-row items-center gap-10 md:gap-16">
+
           {/* Text */}
-          <div className="flex-1 animate-slide-up">
-            <p className="text-accent-500 font-semibold text-sm uppercase tracking-widest mb-3">
-              Halo, saya
+          <div className="flex-1 animate-fade-up">
+            <p className="text-cobalt-500 font-mono text-xs tracking-wide mb-4">
+              Fresh Graduate · Teknik Informatika
             </p>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-primary-800 dark:text-white leading-tight mb-3">
+            <h1 className="text-4xl sm:text-5xl font-medium text-ink-800 dark:text-[#eef0f5] leading-tight mb-3">
               {profile.name}
             </h1>
-            <h2 className="text-xl sm:text-2xl font-semibold text-accent-500 mb-5">
+            <h2 className="text-lg sm:text-xl font-normal text-ink-500 dark:text-ink-300 mb-6">
               {profile.role}
             </h2>
-            <p className="text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg mb-8 text-base">
+            <p className="text-ink-600 dark:text-ink-300 leading-relaxed max-w-lg mb-8 text-sm">
               {profile.summary}
             </p>
             <div className="flex flex-wrap gap-3">
               <a
                 href={profile.cv}
                 download
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-700 hover:bg-primary-800 text-white font-semibold rounded-xl transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-cobalt-500 hover:bg-cobalt-600 text-white font-medium text-sm rounded-lg transition-colors duration-150 shadow-[0_1px_2px_rgba(0,0,0,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-500"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12v6m0 0l-3-3m3 3l3-3M12 3v9" /></svg>
+                <DownloadIcon />
                 Unduh CV
               </a>
               <button
                 onClick={() => document.querySelector('#kontak')?.scrollIntoView({ behavior: 'smooth' })}
-                className="inline-flex items-center gap-2 px-5 py-2.5 border-2 border-primary-700 text-primary-700 dark:text-accent-400 dark:border-accent-500 hover:bg-primary-700 hover:text-white dark:hover:bg-accent-500 dark:hover:text-white font-semibold rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                className="inline-flex items-center gap-2 px-5 py-3 border border-ink-200 dark:border-ink-700 text-ink-700 dark:text-[#eef0f5] hover:bg-ink-100 dark:hover:bg-ink-800 font-medium text-sm rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-500"
               >
                 Hubungi Saya
               </button>
@@ -42,13 +43,13 @@ export default function Hero() {
 
           {/* Photo */}
           <div className="flex-shrink-0 animate-fade-in">
-            <div className="relative w-44 h-44 sm:w-56 sm:h-56 rounded-3xl overflow-hidden ring-4 ring-accent-400/30 shadow-xl">
+            <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border border-ink-200 dark:border-ink-700 shadow-[0_8px_24px_rgba(0,0,0,0.07)] dark:shadow-none">
               <img
                 src={profile.photo}
                 alt={`Foto profil ${profile.name}`}
                 className="w-full h-full object-cover object-top"
                 onError={(e) => {
-                  e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name)}&background=1d4ed8&color=fff&size=256`
+                  e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name)}&background=2563eb&color=fff&size=256`
                 }}
               />
             </div>
@@ -56,5 +57,13 @@ export default function Hero() {
         </div>
       </div>
     </section>
+  )
+}
+
+function DownloadIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4" />
+    </svg>
   )
 }
