@@ -27,11 +27,11 @@ export default function Timeline() {
 
 function TimelineList({ items }) {
   return (
-    <ol className="relative border-l border-ink-200 dark:border-ink-700 pl-6 space-y-8">
+    <ol className="relative border-l border-ink-200 dark:border-ink-700 space-y-8">
       {items.map((item, i) => (
-        <li key={i} className="relative">
+        <li key={i} className="relative pl-6">
           <span
-            className="absolute -left-[7px] top-[5px] w-2 h-2 rounded-full bg-cobalt-500 ring-2 ring-ink-50 dark:ring-ink-950"
+            className="absolute left-[-5px] top-[6px] w-2.5 h-2.5 rounded-full bg-cobalt-500 ring-2 ring-ink-50 dark:ring-ink-950"
             aria-hidden="true"
           />
           <p className="meta mb-1">{item.period}</p>
